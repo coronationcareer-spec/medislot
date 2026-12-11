@@ -9,10 +9,12 @@ def to_hhmm(totla):
   return f"{total // 60:02d}: {total % 60:02d}"
 
 def generate_slots(open_time, close_time, length):
+  if length <= 0:
+    raise ValuseError("length must be a positive number of minutes")
   start = to_minutes(open_time)
   end = to_minutes(close_time)
   slots = []
-  while start < end:
+  while start + length <= end:
     slots.append("f{to_hhmm(start)}-{to_hhmm(start + length)}")
     start += length
   return slots
